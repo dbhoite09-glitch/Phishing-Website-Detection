@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Website Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="tag">CYBER SECURITY • AWARENESS TOOL</div>
+      <h1>Phishing Website<br><span>Detection System</span></h1>
+      <p class="subtitle">Check a website URL for common phishing warning signs.</p>
+    </header>
+
+    <section class="panel">
+      <form method="POST">
+        <label for="url">Website URL</label>
+        <div class="input-row">
+          <input id="url" name="url" type="text" placeholder="https://example.com" required>
+          <button type="submit">Analyze URL</button>
+        </div>
+        <p class="hint">Tip: Enter the complete website address. Do not enter passwords or private information.</p>
+      </form>
+    </section>
+
+    {% if result %}
+      {% if result.error %}
+        <section class="result medium"><h2>Input needs attention</h2><p>{{ result.error }}</p></section>
+      {% else %}
+        <section class="result {{ result.level }}">
+          <div class="result-top">
+            <div>
+              <div class="small-label">ANALYSIS RESULT</div>
+              <h2>{{ result.verdict }}</h2>
+            </div>
+            <div class="score">Score: {{ result.score }}</div>
+          </div>
+          <p class="checked-url">{{ result.url }}</p>
+          <p>{{ result.summary }}</p>
+          <h3>Checks and observations</h3>
+          <ul>
+            {% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    {% endif %}
+
+    <section class="info-grid">
+      <article class="info-card">
+        <h3>What is phishing?</h3>
+        <p>Phishing is an online scam in which someone tries to trick people into sharing sensitive information by pretending to be a trusted person or organization.</p>
+      </article>
+      <article class="info-card">
+        <h3>Stay safer online</h3>
+        <p>Check spelling in domain names, avoid unexpected links, use official apps or bookmarked websites, and never share passwords or OTPs through suspicious pages.</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>Project by <strong>Dnyaneshwari Bhoite</strong> • TYBSc Computer Science</p>
+      <p class="disclaimer">Educational demonstration only. This tool uses basic URL patterns, does not visit websites, and cannot guarantee that a URL is safe or malicious.</p>
+    </footer>
+  </main>
+</body>
+</html>

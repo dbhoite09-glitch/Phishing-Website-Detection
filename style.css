@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #eaf0ff;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at top right, #173d68, transparent 35%), #07111f;
+}
+.container { width: min(900px, 92%); margin: 0 auto; padding: 52px 0 28px; }
+header { margin-bottom: 28px; }
+.tag { color: #6ee7d8; letter-spacing: 2px; font-size: 11px; font-weight: bold; }
+h1 { font-size: clamp(36px, 7vw, 58px); line-height: 1.05; margin: 15px 0; }
+h1 span { color: #68d8cf; }
+.subtitle { color: #aebdd2; font-size: 17px; }
+.panel, .result, .info-card {
+  background: rgba(17, 33, 54, .92); border: 1px solid #29435f;
+  border-radius: 18px; padding: 24px; box-shadow: 0 16px 40px #0003;
+}
+label { display: block; margin-bottom: 10px; font-weight: bold; }
+.input-row { display: flex; gap: 10px; }
+input {
+  flex: 1; min-width: 0; padding: 15px; border-radius: 10px;
+  border: 1px solid #49627e; background: #091728; color: white; font-size: 15px;
+}
+button {
+  border: 0; border-radius: 10px; padding: 0 20px; font-weight: bold;
+  color: #06212a; background: #69ded2; cursor: pointer;
+}
+button:hover { background: #8af0e5; }
+.hint, .disclaimer { color: #91a4bc; font-size: 12px; line-height: 1.5; }
+.result { margin-top: 20px; border-left: 5px solid #8da2bb; }
+.result.high { border-left-color: #ff6d79; }
+.result.medium { border-left-color: #f4c66b; }
+.result.low { border-left-color: #68d8a0; }
+.result-top { display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+.small-label { font-size: 10px; letter-spacing: 2px; color: #9bb0c9; }
+h2 { margin: 7px 0 12px; }
+.score { background: #091728; padding: 10px 13px; border-radius: 9px; white-space: nowrap; }
+.checked-url { overflow-wrap: anywhere; color: #8de4dd; }
+li { margin: 8px 0; color: #c8d5e6; line-height: 1.45; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.info-card h3 { margin-top: 0; color: #79e1d7; }
+.info-card p { color: #bdcadd; line-height: 1.6; font-size: 14px; }
+footer { text-align: center; margin-top: 28px; color: #aebdd2; font-size: 13px; }
+@media (max-width: 620px) {
+  .input-row { flex-direction: column; }
+  button { padding: 15px; }
+  .info-grid { grid-template-columns: 1fr; }
+}
